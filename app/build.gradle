@@ -1,0 +1,82 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.jetbrains.compose)
+    alias(libs.plugins.google.ksp)
+    //alias(libs.plugins.dagger.hilt)
+}
+
+android {
+    namespace 'com.orcas.sales'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.orcas.sales"
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose true
+    }
+
+    sourceSets {
+        debug {
+            java.srcDirs += [
+                    "build/generated/ksp/debug/kotlin",
+                    "build/generated/ksp/debug/java"
+            ]
+        }
+        release {
+            java.srcDirs += [
+                    "build/generated/ksp/release/kotlin",
+                    "build/generated/ksp/release/java"
+            ]
+        }
+    }
+}
+
+dependencies {
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.activity.compose
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.ui.graphics
+    implementation libs.androidx.compose.ui.tooling.preview
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.lifecycle.runtime.ktx
+    testImplementation libs.junit
+    androidTestImplementation platform(libs.androidx.compose.bom)
+    androidTestImplementation libs.androidx.compose.ui.test.junit4
+    androidTestImplementation libs.androidx.espresso.core
+    androidTestImplementation libs.androidx.junit
+    debugImplementation libs.androidx.compose.ui.test.manifest
+    debugImplementation libs.androidx.compose.ui.tooling
+
+    // Room components (Clean Catalog implementation)
+    implementation libs.room.runtime
+    ksp libs.room.compiler
+    implementation libs.room.ktx
+
+    // DataSource Preferences
+    implementation libs.androidx.datastore.preferences
+
+    ksp libs.hilt.compiler
+
+    // Dagger - Hilt (Clean Catalog implementation)
+    implementation libs.hilt.android
+    ksp libs.hilt.compiler
+}
